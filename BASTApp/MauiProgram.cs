@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using BASTApp.Data;
+using BASTApp.Models;
+using Microsoft.Extensions.Logging;
 
 namespace BASTApp
 {
@@ -15,8 +17,12 @@ namespace BASTApp
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            builder.Services.AddSingleton<DataService>();
+            builder.Services.AddSingleton<Category>();
+            builder.Services.AddSingleton<Topic>();
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();
