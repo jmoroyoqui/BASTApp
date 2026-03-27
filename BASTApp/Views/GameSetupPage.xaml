@@ -2,15 +2,46 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BASTApp.Views.GameSetupPage"
-             Title="Preparate">
-    <VerticalStackLayout Padding="20">
+             Title="Preparate"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="BackgroundColor">#0B1220</Color>
+            <Color x:Key="CardColor">#0F1724</Color>
+            <Color x:Key="Accent">#FFB86B</Color>
+            <Color x:Key="TextPrimary">#E6EEF6</Color>
+            <Color x:Key="TextSecondary">#9FB3C8</Color>
+
+            <Style x:Key="HeadingLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
+
+            <Style x:Key="EntryStyle" TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource TextSecondary}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource CardColor}" />
+                <Setter Property="HeightRequest" Value="48" />
+            </Style>
+
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
+                <Setter Property="TextColor" Value="Black" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="HeightRequest" Value="50" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout Padding="20" Spacing="16">
         <Label x:Name="TopicsCount"
-            TextTransform="Uppercase"
-            FontSize="16"/>
+               Style="{StaticResource HeadingLabel}"
+               TextTransform="Uppercase"/>
 
-        <Entry x:Name="CountEntry" Placeholder="Número de temas" Keyboard="Numeric"/>
+        <Entry x:Name="CountEntry" Placeholder="Número de temas" Keyboard="Numeric" Style="{StaticResource EntryStyle}"/>
 
-        <Button Text="Iniciar" Clicked="OnStart"/>
-
+        <Button Text="Iniciar" Clicked="OnStart" Style="{StaticResource PrimaryButton}"/>
     </VerticalStackLayout>
 </ContentPage>

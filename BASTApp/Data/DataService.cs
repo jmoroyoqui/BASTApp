@@ -33,7 +33,7 @@ namespace BASTApp.Data
             if (await _database.Table<Topic>().CountAsync() == 0)
             {
                 string strTopics = "Nombre masculino,Grupo musical,algo que apeste,un presidente,algo que encuentres en la playa,un héroe o villano,algo relacionado con los autos" +
-                    "algo que encuentras en internet,algo relacionado con méxico,algo que vuele,una cantante mujer,una parte del cuerpo,un actor hombre,nombre de una canción" +
+                    ",algo que encuentras en internet,algo relacionado con méxico,algo que vuele,una cantante mujer,una parte del cuerpo,un actor hombre,nombre de una canción" +
                     ",un personaje de caricaturas,algo con cable,algo muy grande,algo muy pequeño,una telenovela,una profesión,un ingrediente para preparar comida,nombre de un libro" +
                     ",algo hecho de madera,un animal acuático,algo relacionado con las computadoras,algo que encuentras en una escuela,característica de un hombre" +
                     ",nombre femenino,algo relacionado con las fiestas,una actríz mujer,algo salado,algo relacionado con el deporte,nombre de una película,un animal terrestre" +

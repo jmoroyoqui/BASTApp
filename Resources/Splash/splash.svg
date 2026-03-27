@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="0 0 1280 1280" role="img" aria-label="Splash ADS Software">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#07101A"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#FF5C7A"/>
+    </linearGradient>
+
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feBlend in="SourceGraphic" in2="b"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="1280" fill="url(#bg)"/>
+
+  <!-- Soft spotlight -->
+  <ellipse cx="640" cy="360" rx="420" ry="200" fill="url(#accent)" opacity="0.08" filter="url(#soft)"/>
+
+  <!-- Silhouettes: simple stylized shapes -->
+
+  <!-- Adult (left) -->
+  <g transform="translate(340,380)">
+    <!-- head -->
+    <circle cx="0" cy="-40" r="60" fill="#0B1220" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2" />
+    <!-- body -->
+    <path d="M -90 100 C -70 10 -10 10 10 100 L 60 320 L -100 320 Z" fill="#ffffff" opacity="0.12"/>
+    <!-- arm -->
+    <path d="M -10 60 C 20 40 80 80 120 120 L 100 140 C 60 100 20 80 -10 100 Z" fill="#ffffff" opacity="0.06"/>
+  </g>
+
+  <!-- Child (right, smaller) -->
+  <g transform="translate(760,430) scale(0.8)">
+    <!-- head -->
+    <circle cx="0" cy="-30" r="44" fill="#0B1220" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2" />
+    <!-- body -->
+    <path d="M -60 80 C -45 10 -5 10 10 80 L 40 200 L -60 200 Z" fill="#ffffff" opacity="0.12"/>
+    <!-- arm -->
+    <path d="M 10 50 C 40 30 70 60 90 90 L 75 100 C 50 75 30 60 10 70 Z" fill="#ffffff" opacity="0.06"/>
+  </g>
+
+  <!-- Title text -->
+  <g transform="translate(0,0)">
+    <text x="640" y="920" text-anchor="middle" fill="#E6EEF6" font-family="Segoe UI, Roboto, Arial, sans-serif" font-weight="700" font-size="64">ADS Software</text>
+    <text x="640" y="990" text-anchor="middle" fill="#9FB3C8" font-family="Segoe UI, Roboto, Arial, sans-serif" font-weight="500" font-size="28">Juega. Aprende. Comparte.</text>
+  </g>
+
+</svg>
