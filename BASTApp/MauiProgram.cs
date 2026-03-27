@@ -1,6 +1,9 @@
 ﻿using BASTApp.Data;
 using BASTApp.Models;
+using BASTApp.Services;
+using BASTApp.Views;
 using Microsoft.Extensions.Logging;
+//using Windows.Gaming.Input;
 
 namespace BASTApp
 {
@@ -20,6 +23,17 @@ namespace BASTApp
             builder.Services.AddSingleton<DataService>();
             builder.Services.AddSingleton<Category>();
             builder.Services.AddSingleton<Topic>();
+
+            builder.Services.AddSingleton<AppShell>();
+
+            builder.Services.AddSingleton<TopicService>();
+
+            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<BASTApp.Views.MainPage>();
+            builder.Services.AddTransient<ManageTopicsPage>();
+            builder.Services.AddTransient<AddEditTopicPage>();
+            builder.Services.AddTransient<GameSetupPage>();
+            //builder.Services.AddTransient<GamePage>();
 
 #if DEBUG
             builder.Logging.AddDebug();

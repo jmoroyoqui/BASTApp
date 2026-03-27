@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BASTApp.Views.ManageTopicsPage"
+             Title="Temas">
+    <!--<VerticalStackLayout Padding="20">
+
+        <Button Text="Agregar Tema" Clicked="OnAdd"/>
+
+            <CollectionView x:Name="TopicsList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10">
+                            <HorizontalStackLayout>
+                                <Label Text="{Binding Name}" />
+                                --><!--<Button Text="Editar" Clicked="OnEdit"/>--><!--
+                                <Button Text="Eliminar" Clicked="OnDelete"/>
+                            </HorizontalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+    </VerticalStackLayout>-->
+    <Grid Padding="20" RowDefinitions="Auto,*">
+
+        <Button Text="Agregar Tema"
+            Grid.Row="0"
+            Clicked="OnAdd"/>
+
+    <CollectionView x:Name="TopicsList"
+                    Grid.Row="1"
+                    SelectionMode="None">
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <SwipeView>
+                    <SwipeView.RightItems>
+                        <SwipeItems>
+                            <SwipeItem Text="Eliminar"
+                           BackgroundColor="Red"
+                           Invoked="OnDelete"/>
+                        </SwipeItems>
+                    </SwipeView.RightItems>
+
+                    <Frame Margin="0,5"
+               Padding="12"
+               CornerRadius="12">
+
+                        <Label Text="{Binding Name}"
+                               TextTransform="Uppercase"
+                   FontSize="16"/>
+
+                    </Frame>
+                </SwipeView>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+    </CollectionView>
+
+    </Grid>
+</ContentPage>
